@@ -2,6 +2,10 @@
 
 A runnable starter. Read `README.md` and `docs/`, replace the sample service and UI, and add the product's own layout, API, and invariants.
 
+## Product
+
+just-be.tv is Justin Bennett's site for his video content: long-form YouTube videos, short-form TikToks, and other platforms. The Alchemy stack is named `just-be-tv`. The sample counter and greeting are still in place and should be replaced by the first real feature.
+
 `src/model.ts` and `src/service.ts` hold the sample Schema and service. `src/rpc.ts` holds the typed RPC contract shared with the UI. `src/api.ts` defines the health route and serves the RPC group at `POST /api/rpc` behind request bounds. `src/platform/cloudflare/{stack,api,edge}.ts` declare resources, host the API, and forward Website requests. `src/ui/entry.ts` boots the counter and RPC sample defined in `src/ui/main.ts`, providing the RPC client from `src/ui/api.ts`. D1, Durable Objects, and AI can be added when the product needs them.
 
 ## Ownership and scope

@@ -1,8 +1,12 @@
-# Effect · Cloudflare · Foldkit template
+# just-be.tv
 
-A starter for TypeScript apps on Cloudflare, built with Effect 4, Foldkit, Bun, mise, and Alchemy v2.
+Home for the videos I post: long-form YouTube videos, short-form TikToks, and clips from other platforms.
 
-It comes with a Foldkit page (a counter and a typed RPC call), a small Effect service, a `GET /api/health` route, a typed Effect RPC endpoint at `POST /api/rpc`, and an Alchemy stack with two Workers: a Website that serves the UI and an API. Both Workers send logs and traces to Workers Observability, and the API's Effect spans show up in Cloudflare's trace view.
+Built from [cafe-stack](https://github.com/just-be-dev/cafe-stack) (Effect 4, Foldkit, Bun, mise, and Alchemy v2 on Cloudflare). The rest of this README is the template's guide and still describes the sample app until the first real feature lands.
+
+## Template guide
+
+The template comes with a Foldkit page (a counter and a typed RPC call), a small Effect service, a `GET /api/health` route, a typed Effect RPC endpoint at `POST /api/rpc`, and an Alchemy stack with two Workers: a Website that serves the UI and an API. Both Workers send logs and traces to Workers Observability, and the API's Effect spans show up in Cloudflare's trace view.
 
 ```sh
 mise trust && mise install
@@ -12,7 +16,7 @@ mise run test:e2e:install && mise run test:e2e   # browser tests
 mise run dev
 ```
 
-`mise run dev` prints a Website URL. The UI is served there, and `/api/*` is forwarded to the API Worker, which also has its own workers.dev URL. `GET /api/health` returns `{ "name": "Project starter", "status": "ok" }`. `POST /api/rpc` serves the `AppRpcs` group from `src/rpc.ts`, which the UI calls through a typed client. Unknown API routes return a JSON 404.
+`mise run dev` prints a Website URL. The UI is served there, and `/api/*` is forwarded to the API Worker, which also has its own workers.dev URL. `GET /api/health` returns `{ "name": "just-be.tv", "status": "ok" }`. `POST /api/rpc` serves the `AppRpcs` group from `src/rpc.ts`, which the UI calls through a typed client. Unknown API routes return a JSON 404.
 
 ## Layout
 

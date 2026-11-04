@@ -141,7 +141,7 @@ const greetingStatus = (request: GreetingRequest, h: HtmlBuilder<Message>): Html
   });
 
 export const view = (model: Model, h: HtmlBuilder<Message>): Document => ({
-  title: "Project starter",
+  title: "just-be.tv",
   body: h.main(
     [h.Class("mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-8 px-6 py-12")],
     [

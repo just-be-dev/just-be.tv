@@ -13,10 +13,10 @@ const platform = {
   PROJECT_ZONE: "example.com",
 };
 
-it.effect("defaults to the starter stack at / with no route", () =>
+it.effect("defaults to the just-be-tv stack at / with no route", () =>
   Effect.gen(function* () {
     const settings = yield* read({});
-    expect(settings.stackName).toBe("project-starter");
+    expect(settings.stackName).toBe("just-be-tv");
     expect(settings.basePath).toBe("/");
     expect(Option.isNone(settings.prodRoute)).toBe(true);
   }),
@@ -25,7 +25,7 @@ it.effect("defaults to the starter stack at / with no route", () =>
 it.effect("treats blank variables as unset", () =>
   Effect.gen(function* () {
     const settings = yield* read({ PROJECT_NAME: "  ", STAGE: "" });
-    expect(settings.stackName).toBe("project-starter");
+    expect(settings.stackName).toBe("just-be-tv");
   }),
 );
 
@@ -61,7 +61,7 @@ it.effect("doesn't need PROJECT_NAME to give prod a host", () =>
   Effect.gen(function* () {
     const { PROJECT_NAME: _, ...noName } = platform;
     const settings = yield* read({ ...noName, STAGE: "prod" });
-    expect(settings.stackName).toBe("project-starter");
+    expect(settings.stackName).toBe("just-be-tv");
     expect(Option.isSome(settings.prodRoute)).toBe(true);
   }),
 );

@@ -29,7 +29,7 @@ test("boots under the shipped CSP without page errors, console errors, or failed
 }) => {
   await serveApi(page);
   await assertLoadedCleanly(page);
-  await expect(page).toHaveTitle("Project starter");
+  await expect(page).toHaveTitle("just-be.tv");
 });
 
 test("Increment counts up and Reset returns to zero", async ({ page }) => {

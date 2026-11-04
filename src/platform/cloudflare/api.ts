@@ -22,7 +22,7 @@ export default class Api extends Cloudflare.Worker<Api>()(
     return {
       fetch: handler.pipe(
         Effect.withSpan("Api.request"),
-        Effect.provide(AppInfo.layer("Project starter")),
+        Effect.provide(AppInfo.layer("just-be.tv")),
       ),
     };
   }).pipe(Effect.provide(Cloudflare.Telemetry({ headSamplingRate: 1, persist: true }))),
