@@ -61,15 +61,15 @@ mise run dev
 
 ## Patches
 
-Under `alchemy dev`, Cloudflare's Vite upgrade listener interferes with Foldkit's DevTools relay on Vite's HTTP server. One patch moves the relay to its own token-protected loopback listener. The other adds backoff when a connection closes right after opening, in both MCP client entry points. The Vite patch also adapts UUID generation to Effect 4.0.4. See [patches/README.md](../patches/README.md).
+No dependencies are patched right now. The Foldkit DevTools patches were dropped with Foldkit `0.170.0`, which fixes their problems upstream; see [patches/README.md](../patches/README.md).
 
 Edit patches with `mise run patch <package>` and `mise run patch:commit <package>`, and document the symptom, cause, fix, and when to remove it. After an upgrade, check whether each patch is still needed and run a browser-connected DevTools session under `alchemy dev`; a clean install doesn't prove the relay is stable. Keep the relay on loopback with its token.
 
-Effect and its platform packages are aligned at `4.0.4` through exact overrides. Foldkit `0.168.0`, its tools, and the Effect lint wrapper still declare `4.0.0` dependencies or peers; the overrides keep one Effect instance and matching platform APIs. Recheck these overrides against upstream declarations on every upgrade and verify the native Workers and browser runtime together.
+Effect and its platform packages are aligned at `4.1.3` through exact overrides. Alchemy `2.0.0-beta.85` needs `^4.1` and Foldkit `0.170.0` and its tools `~4.1.0`; the Effect lint wrapper still declares `4.0.0`. The overrides keep one Effect instance and matching platform APIs. Recheck these overrides against upstream declarations on every upgrade and verify the native Workers and browser runtime together.
 
 `@playwright/test` and `@axe-core/playwright` are exact pins. Playwright downloads browsers that match its version, so run `mise run test:e2e:install` after upgrading it (CI passes `--with-deps` to add the Ubuntu system libraries). The Playwright runner runs on Node.js; Bun only launches it.
 
-`@effect/vitest` is pinned at `4.0.4` to match Effect, with Vitest `5.0.4` satisfying its peer dependency. Use the stable package versions here rather than the older beta installation command in the Effect Solutions guide. Bun still installs dependencies and runs project scripts; Vitest runs the tests on the pinned Node.js runtime.
+`@effect/vitest` is pinned at `4.1.3` to match Effect, with Vitest `5.0.4` satisfying its peer dependency. Use the stable package versions here rather than the older beta installation command in the Effect Solutions guide. Bun still installs dependencies and runs project scripts; Vitest runs the tests on the pinned Node.js runtime.
 
 Some dependencies aren't imported anywhere in `src/` but are still needed: `@effect/platform-browser` is a Foldkit peer, `@effect/platform-bun` is loaded by the Alchemy CLI when it runs under Bun, and `@types/bun` supplies the `fetch` types the tests use. Foldkit DevTools brings its own MCP SDK.
 

@@ -32,7 +32,7 @@ just-be.tv is Justin Bennett's site for his video content: long-form YouTube vid
 
 ## Alchemy v2 and Cloudflare
 
-- Use Alchemy v2's Effect API. `node_modules/alchemy/src` is the final reference; docs start at https://alchemy.run/llms.txt.
+- Use Alchemy v2's Effect API. `node_modules/alchemy/src` and `node_modules/@alchemy.run/cloudflare/src` (import the provider from `@alchemy.run/cloudflare`) are the final reference; docs start at https://alchemy.run/llms.txt.
 - A Worker or Durable Object's outer Effect runs at plan time and cold start: declare and acquire bindings there. Storage, raw bindings, callbacks, and identity are usable only in the returned instance or request handler.
 - Never load `cloudflare:*` at module top level on a path imported at plan time.
 - The Website edge only forwards requests. The API Worker is public on its workers.dev URL and also reached through the Website's service binding; both paths hit the same routes.

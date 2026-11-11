@@ -6,8 +6,8 @@ import foldkit from "@foldkit/oxlint-plugin";
 // paths exactly and scans for Cloudflare globals. Keep the two in sync.
 const backendOnlyPackages = [
   {
-    regex: "^(?:alchemy|agents)(?:/|$)",
-    message: "Only src/platform/ may depend on Alchemy or agents.",
+    regex: "^(?:(?:alchemy|agents)(?:/|$)|@alchemy\\.run/)",
+    message: "Only src/platform/ may depend on Alchemy (alchemy, @alchemy.run/*) or agents.",
   },
   {
     regex: "^(?:cloudflare:|@cloudflare/)",
