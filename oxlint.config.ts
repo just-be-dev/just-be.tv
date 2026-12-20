@@ -1,5 +1,5 @@
 import { defineConfig } from "oxlint";
-import effect from "@mpsuesser/oxlint-plugin-effect";
+import effect from "@enfect/oxlint";
 import foldkit from "@foldkit/oxlint-plugin";
 
 // Mirrors src/platform/boundary.test.ts, which stays the authoritative check: it also resolves
